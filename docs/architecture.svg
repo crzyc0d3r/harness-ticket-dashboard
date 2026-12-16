@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="737" height="1048" viewBox="0 0 737 1048" role="img" aria-labelledby="title description">
+  <title id="title">Harness Ticket Dashboard · Architecture and data flow</title>
+  <desc id="description">Synthetic or user CSV → Python coordinator. Python coordinator → Analyst worker / native session A. Analyst worker / native session A → analysis.json. analysis.json → Independent CSV validation. Independent CSV validation → Builder worker / native session B. Builder worker / native session B → Bounded dashboard.json. Bounded dashboard.json → Trusted local renderer. Independent CSV validation → Trusted local renderer. Trusted local renderer → Interactive dashboard.html. Python coordinator → run.json audit manifest.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-eye" class="glyph"><path d="M2 24Q24-8 46 24 24 56 2 24Z"/><circle cx="24" cy="24" r="8"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+  </defs>
+  <rect x="1" y="1" width="735" height="1046" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M394.5,68.3 C394.5,77.85 394.5,88.45 394.5,98.67" class="edge-bg"/><path d="M394.5,68.3 C394.5,77.85 394.5,88.45 394.5,98.67" class="edge"/><polygon class="arrow" points="398.1,98.48 394.5,108.78 390.89,98.48"/></g>
+    <g class="gray"><path d="M350.82,181.26 C336.17,192.41 319.57,205.06 303.87,217.01" class="edge-bg"/><path d="M350.82,181.26 C336.17,192.41 319.57,205.06 303.87,217.01" class="edge"/><polygon class="arrow" points="306.16,219.81 295.78,223.18 301.79,214.07"/></g>
+    <g class="gray"><path d="M243.5,302.33 C243.5,312.05 243.5,322.65 243.5,332.8" class="edge-bg"/><path d="M243.5,302.33 C243.5,312.05 243.5,322.65 243.5,332.8" class="edge"/><polygon class="arrow" points="247.1,332.49 243.5,342.79 239.89,332.49"/></g>
+    <g class="gray"><path d="M243.5,415.26 C243.5,424.73 243.5,435.27 243.5,445.55" class="edge-bg"/><path d="M243.5,415.26 C243.5,424.73 243.5,435.27 243.5,445.55" class="edge"/><polygon class="arrow" points="247.1,445.53 243.5,455.83 239.89,445.53"/></g>
+    <g class="gray"><path d="M214.33,536.32 C206.02,546.96 196.85,558.69 188.11,569.87" class="edge-bg"/><path d="M214.33,536.32 C206.02,546.96 196.85,558.69 188.11,569.87" class="edge"/><polygon class="arrow" points="191.17,571.81 181.99,577.7 185.49,567.37"/></g>
+    <g class="gray"><path d="M149.2,657.34 C148.86,667.05 148.49,677.65 148.14,687.8" class="edge-bg"/><path d="M149.2,657.34 C148.86,667.05 148.49,677.65 148.14,687.8" class="edge"/><polygon class="arrow" points="151.75,687.63 147.79,697.79 144.55,687.37"/></g>
+    <g class="gray"><path d="M174.4,770.3 C183.23,780.84 193.13,792.65 202.49,803.83" class="edge-bg"/><path d="M174.4,770.3 C183.23,780.84 193.13,792.65 202.49,803.83" class="edge"/><polygon class="arrow" points="205.24,801.49 209.09,811.7 199.71,806.12"/></g>
+    <g class="gray"><path d="M276.82,536.48 C286.59,549.66 296.1,565.15 301.5,581 328.6,660.53 335.69,691.2 306.5,770 301.99,782.17 294.64,793.71 286.42,804.01" class="edge-bg"/><path d="M276.82,536.48 C286.59,549.66 296.1,565.15 301.5,581 328.6,660.53 335.69,691.2 306.5,770 301.99,782.17 294.64,793.71 286.42,804.01" class="edge"/><polygon class="arrow" points="289.27,806.22 279.83,811.68 283.81,801.52"/></g>
+    <g class="gray"><path d="M239.5,883.3 C239.5,892.85 239.5,903.44 239.5,913.66" class="edge-bg"/><path d="M239.5,883.3 C239.5,892.85 239.5,903.44 239.5,913.66" class="edge"/><polygon class="arrow" points="243.1,913.48 239.5,923.78 235.89,913.48"/></g>
+    <g class="gray"><path d="M438.46,181.26 C454.93,193.72 473.86,208.04 491.23,221.18" class="edge-bg"/><path d="M438.46,181.26 C454.93,193.72 473.86,208.04 491.23,221.18" class="edge"/><polygon class="arrow" points="493.19,218.14 499.23,227.23 488.84,223.89"/></g>
+    <g class="ink"><rect class="node" x="263.5" y="0" width="262" height="68" rx="14"/><circle class="well" cx="294.5" cy="34" r="20"/><use xlink:href="#i-grid" transform="translate(281.3,20.8) scale(.55)"/><text x="415.5" y="40" class="main">Synthetic or user CSV</text></g>
+    <g class="blue"><rect class="node" x="272" y="112.99" width="245" height="68" rx="14"/><circle class="well" cx="303" cy="146.99" r="20"/><use xlink:href="#i-code" transform="translate(289.8,133.79) scale(.55)"/><text x="415.5" y="152.99" class="main">Python coordinator</text></g>
+    <g class="violet"><rect class="node" x="105" y="225.99" width="277" height="76" rx="14"/><circle class="well" cx="136" cy="263.99" r="20"/><use xlink:href="#i-chip" transform="translate(122.8,250.79) scale(.55)"/><text x="264.5" y="258.49" class="main">Analyst worker / native</text><text x="264.5" y="281.49" class="main">session A</text></g>
+    <g class="blue"><rect class="node" x="151.5" y="346.99" width="184" height="68" rx="14"/><circle class="well" cx="182.5" cy="380.99" r="20"/><use xlink:href="#i-file" transform="translate(169.3,367.79) scale(.55)"/><text x="264.5" y="386.99" class="main">analysis.json</text></g>
+    <g class="violet"><rect class="node" x="130" y="459.99" width="227" height="76" rx="14"/><circle class="well" cx="161" cy="497.99" r="20"/><use xlink:href="#i-shield" transform="translate(147.8,484.79) scale(.55)"/><text x="264.5" y="492.49" class="main">Independent CSV</text><text x="264.5" y="515.49" class="main">validation</text></g>
+    <g class="violet"><rect class="node" x="13" y="581" width="275" height="76" rx="14"/><circle class="well" cx="44" cy="619" r="20"/><use xlink:href="#i-chip" transform="translate(30.8,605.8) scale(.55)"/><text x="171.5" y="613.5" class="main">Builder worker / native</text><text x="171.5" y="636.5" class="main">session B</text></g>
+    <g class="green"><rect class="node" x="0" y="702" width="293" height="68" rx="14"/><circle class="well" cx="31" cy="736" r="20"/><use xlink:href="#i-bars" transform="translate(17.8,722.8) scale(.55)"/><text x="167.5" y="742" class="main">Bounded dashboard.json</text></g>
+    <g class="blue"><rect class="node" x="106" y="814.99" width="267" height="68" rx="14"/><circle class="well" cx="137" cy="848.99" r="20"/><use xlink:href="#i-eye" transform="translate(123.8,835.79) scale(.55)"/><text x="260.5" y="854.99" class="main">Trusted local renderer</text></g>
+    <g class="green"><rect class="node" x="84.5" y="927.99" width="310" height="68" rx="14"/><circle class="well" cx="115.5" cy="961.99" r="20"/><use xlink:href="#i-bars" transform="translate(102.3,948.79) scale(.55)"/><text x="260.5" y="967.99" class="main">Interactive dashboard.html</text></g>
+    <g class="blue"><rect class="node" x="408.5" y="229.99" width="276" height="68" rx="14"/><circle class="well" cx="439.5" cy="263.99" r="20"/><use xlink:href="#i-file" transform="translate(426.3,250.79) scale(.55)"/><text x="567.5" y="269.99" class="main">run.json audit manifest</text></g>
+  </g>
+</svg>
