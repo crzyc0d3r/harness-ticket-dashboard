@@ -51,23 +51,11 @@ The application rejects substitutions, ignored request fields, unsuccessful term
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    CSV[Synthetic or user CSV] --> C[Python coordinator]
-    C --> A[Analyst worker / native session A]
-    A --> J[analysis.json]
-    J --> V[Independent CSV validation]
-    V --> B[Builder worker / native session B]
-    B --> S[Bounded dashboard.json]
-    S --> R[Trusted local renderer]
-    V --> R
-    R --> H[Interactive dashboard.html]
-    C --> M[run.json audit manifest]
-```
+![Harness Ticket Dashboard · Architecture and data flow](docs/architecture.svg)
 
 In demo mode the two workers are deterministic local stages. In live mode both worker stages use the real HTTP client and distinct native sessions; their only handoff is the validated analysis file.
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connections |
 |---|---|
